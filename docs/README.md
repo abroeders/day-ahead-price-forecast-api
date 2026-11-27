@@ -7,6 +7,7 @@ Smart Energie of MNEXT. No account or API key is needed.
 | Page | What |
 |---|---|
 | [API](api.md) | endpoints, response fields, caching and failover, example calls, and how to read the forecast |
+| [Model](model.md) | what is predicted, which data goes in, how the model and the P10–P90 band work, training |
 
 Quick start:
 

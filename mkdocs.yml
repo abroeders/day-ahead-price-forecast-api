@@ -9,6 +9,7 @@ docs_dir: docs
 nav:
   - Home: README.md
   - API: api.md
+  - Model: model.md
 
 theme:
   name: material
