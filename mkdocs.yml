@@ -1,0 +1,52 @@
+# Documentation site on GitHub Pages, built from docs/ by .github/workflows/docs.yml
+site_name: Day-Ahead Price Forecast Service
+site_description: Public API of the 7-day day-ahead electricity price forecast
+site_url: https://abroeders.github.io/day-ahead-price-forecast-api/
+repo_url: https://github.com/abroeders/day-ahead-price-forecast-api
+
+docs_dir: docs
+exclude_docs: |
+  overrides/
+
+nav:
+  - Home: README.md
+  - API: api.md
+
+theme:
+  name: material
+  custom_dir: docs/overrides  # partials/header.html: support button in the top bar
+  features:
+    - navigation.sections
+    - navigation.top
+    - search.highlight
+    - content.code.copy
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      toggle:
+        icon: material/weather-night
+        name: Dark theme
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      toggle:
+        icon: material/weather-sunny
+        name: Light theme
+
+extra:
+  social:
+    - icon: simple/buymeacoffee
+      link: https://www.buymeacoffee.com/abroeders
+      name: Support the development with a coffee
+    - icon: fontawesome/brands/github
+      link: https://github.com/abroeders/day-ahead-price-forecast-api
+      name: Source on GitHub
+
+extra_css:
+  - stylesheets/extra.css
+
+markdown_extensions:
+  - admonition
+  - tables
+  - pymdownx.superfences
