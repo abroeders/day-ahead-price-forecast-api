@@ -5,8 +5,6 @@ site_url: https://abroeders.github.io/day-ahead-price-forecast-api/
 repo_url: https://github.com/abroeders/day-ahead-price-forecast-api
 
 docs_dir: docs
-exclude_docs: |
-  overrides/
 
 nav:
   - Home: README.md
@@ -14,7 +12,6 @@ nav:
 
 theme:
   name: material
-  custom_dir: docs/overrides  # partials/header.html: support button in the top bar
   features:
     - navigation.sections
     - navigation.top
@@ -36,15 +33,9 @@ theme:
 
 extra:
   social:
-    - icon: simple/buymeacoffee
-      link: https://www.buymeacoffee.com/abroeders
-      name: Support the development with a coffee
     - icon: fontawesome/brands/github
       link: https://github.com/abroeders/day-ahead-price-forecast-api
       name: Source on GitHub
-
-extra_css:
-  - stylesheets/extra.css
 
 markdown_extensions:
   - admonition
