@@ -8,7 +8,7 @@ with an uncertainty band.
 - **Model type:** gradient-boosted decision trees ([LightGBM](https://lightgbm.readthedocs.io/)).
 - **Target:** the day-ahead price **relative to the marginal cost of a gas-fired power plant**, per quarter hour.
 - **Structure:** one set of models per forecast day (1 to 7 days ahead), each with a median model and two quantile
-  models: 7 × 3 = **21 models** per bidding zone.
+  models: 7 × 3 = **21 models** per bidding zone. Luxembourg shares the German market and is served from the German forecast.
 - **Uncertainty:** the P10 and P90 quantile models, widened or narrowed by a calibration step so that about **80 %**
   of the actual prices fall inside the band.
 - **Refresh:** the forecast is recomputed every hour (every 15 minutes while waiting for the day-ahead prices of
@@ -45,6 +45,7 @@ All inputs are known **before** the day that is predicted; nothing from the targ
 | `slot`, `quarter` | quarter hour of the day (0–95) and its position within the hour (0–3) |
 | `weekday`, `month` | day of the week and month |
 | `doy_sin`, `doy_cos` | day of the year as a circle, so 31 December is next to 1 January |
+| `holiday_zone` | public holiday in the zone that is forecast |
 | `holiday_nl`, `holiday_de` | public holiday in the Netherlands / Germany |
 | `christmas` | 24 December to 1 January |
 
@@ -68,9 +69,10 @@ of the marginal cost that comes from gas). They are the most recent values known
 
 ### Weather
 
-The weather is the main driver of the difference between a cheap and an expensive day. The model uses **19 locations**
-spread over the Netherlands (8, including the North Sea wind-farm areas), Germany (7), Belgium (2), Denmark (1) and
-France (1), because the Dutch price is set by wind and sun in the whole region.
+The weather is the main driver of the difference between a cheap and an expensive day. Every zone has its own set
+of locations, because the price is set by wind and sun in the whole region around it: **19** for the Netherlands
+(including the North Sea wind-farm areas, Germany, Belgium, Denmark and France), **10** for Belgium, **11** for
+Germany and **13** for France. The numbers below describe the Dutch set.
 
 Per location, three variables per quarter hour:
 

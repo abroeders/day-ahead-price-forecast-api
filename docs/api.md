@@ -5,7 +5,7 @@ the Lectoraat Smart Energie of MNEXT.
 The contract below is **version 1**; new fields may appear without a version change, so ignore fields you do not know.
 
 ## What you get
-For a bidding zone (today: `NL`) the service returns:
+For a bidding zone (`NL`, `BE`, `DE`, `FR` or `LU`) the service returns:
 
 - **`known`**: the day-ahead prices that are already published (the last two days);
 - **`forecast`**: the expected price for the **7 days after the last known day**, every **15 minutes**, with a
@@ -28,13 +28,25 @@ The examples use node `a`; any request works on either node.
 
 | Request | Answer |
 |---|---|
-| `GET /v1/forecast?zone=NL` | the forecast below. `zone` is optional (default: the first zone) and case-insensitive |
-| `GET /v1/zones` | the zones served, e.g. `["NL"]` |
+| `GET /v1/forecast?zone=NL` | the forecast below. `zone` is optional (default: `NL`) and case-insensitive |
+| `GET /v1/zones` | the zones served: a list of `{code, name, timezone, currency}`, see [Zones](#zones) |
 | `GET /v1/status` | node, version, health, forecast age, last training, data coverage |
 | `GET /healthz` | `{"ok": true}` with `200` when a fresh forecast can be served, otherwise `503` |
 
 Errors are JSON `{"error": "..."}`: `404` unknown zone or path, `503` no forecast yet (a node that just started).
 Rate limit: 60 requests per minute per IP; you never need more than one request per 15 minutes.
+
+### Zones
+| Code | Bidding zone | Time zone |
+|---|---|---|
+| `NL` | Netherlands | `Europe/Amsterdam` |
+| `BE` | Belgium | `Europe/Brussels` |
+| `DE` | Germany (shares its market with Luxembourg) | `Europe/Berlin` |
+| `FR` | France | `Europe/Paris` |
+| `LU` | Luxembourg: the same market as `DE`, so it returns the `DE` forecast | `Europe/Luxembourg` |
+
+Times in a response use the local UTC offset of the zone, so the day boundaries and the 92/100 quarter hours on
+DST days follow that zone. Prices are always in EUR/kWh.
 
 ### `/v1/forecast` response
 ```json
@@ -98,7 +110,7 @@ curl -si --compressed "https://day-ahead-price-forecast.sendlab.nl/v1/forecast?z
 curl -si --compressed -H 'If-None-Match: "<etag>"' "https://day-ahead-price-forecast.sendlab.nl/v1/forecast?zone=NL" | head -1   # HTTP/2 304
 
 # which zones, is the node healthy, how old is the forecast
-curl -s https://day-ahead-price-forecast.sendlab.nl/v1/zones                         # ["NL"]
+curl -s https://day-ahead-price-forecast.sendlab.nl/v1/zones | jq -r '.[].code'    # NL BE DE FR LU
 curl -s https://day-ahead-price-forecast.sendlab.nl/healthz                          # {"ok":true}
 curl -s https://day-ahead-price-forecast.sendlab.nl/v1/status | jq '{node, version, healthy, zones}'
 ```
